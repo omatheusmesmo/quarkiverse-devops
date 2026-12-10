@@ -41,7 +41,7 @@ resource "github_team_membership" "quarkus_github_app" {
 
 # Add outside collaborators to the repository
 resource "github_repository_collaborator" "quarkus_github_app" {
-  for_each   = { for tm in ["yrodiere"] : tm => tm }
+  for_each   = { for tm in ["yrodiere", "omatheusmesmo"] : tm => tm }
   repository = github_repository.quarkus_github_app.name
   username   = each.value
   permission = "push"
